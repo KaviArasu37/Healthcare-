@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare+ | Your Health, Our Priority</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <a href="#home" class="logo"><span class="logo-icon">+</span>HealthCare+</a>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#appointment">Appointment</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+    </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Your Health <span>Matters.</span><br>We Care For You.</h1>
+            <p>Connect with trusted healthcare professionals from the comfort of your home. Book appointments with top doctors in just a few clicks.</p>
+            <div class="hero-buttons">
+                <a href="#doctors" class="btn btn-primary">🔍 Search Doctors</a>
+                <a href="#appointment" class="btn btn-secondary">📅 Book Appointment</a>
+            </div>
+        </div>
+        <div class="hero-image"><div class="hero-illustration">🏥</div></div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container">
+        <div class="stat-item"><h3>50+</h3><p>Expert Doctors</p></div>
+        <div class="stat-item"><h3>10K+</h3><p>Happy Patients</p></div>
+        <div class="stat-item"><h3>15+</h3><p>Years Experience</p></div>
+        <div class="stat-item"><h3>4.9</h3><p>Patient Rating</p></div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <div class="container">
+        <div class="about-wrapper">
+            <div class="about-image">❤️</div>
+            <div class="about-text">
+                <h2>About HealthCare+</h2>
+                <p>HealthCare+ is a modern healthcare platform dedicated to connecting patients with the best medical professionals. We believe that quality healthcare should be accessible to everyone.</p>
+                <p>Our platform makes it easy to find the right doctor, book appointments at your convenience, and manage your healthcare journey all in one place.</p>
+                <div class="about-features">
+                    <div class="about-feature"><span class="icon">✓</span> Trusted Doctors</div>
+                    <div class="about-feature"><span class="icon">✓</span> Easy Booking</div>
+                    <div class="about-feature"><span class="icon">✓</span> Affordable Care</div>
+                    <div class="about-feature"><span class="icon">✓</span> 24/7 Support</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" style="background:var(--bg-alt)">
+    <div class="container">
+        <h2 class="section-title">Why Choose HealthCare+?</h2>
+        <p class="section-subtitle">We provide the best healthcare experience for our patients with these key features.</p>
+        <div class="features-grid">
+            <div class="feature-card"><div class="feature-icon">👨‍⚕️</div><h3>Expert Doctors</h3><p>Highly qualified and experienced doctors from top hospitals across the city.</p></div>
+            <div class="feature-card"><div class="feature-icon">📅</div><h3>Easy Booking</h3><p>Book appointments online in seconds with our simple and intuitive interface.</p></div>
+            <div class="feature-card"><div class="feature-icon">🔒</div><h3>Secure & Private</h3><p>Your health information is kept confidential and secure at all times.</p></div>
+            <div class="feature-card"><div class="feature-icon">⏰</div><h3>Flexible Timing</h3><p>Choose from multiple time slots that fit your busy schedule perfectly.</p></div>
+            <div class="feature-card"><div class="feature-icon">💰</div><h3>Affordable Rates</h3><p>Quality healthcare at competitive prices with transparent fee structures.</p></div>
+            <div class="feature-card"><div class="feature-icon">⭐</div><h3>Top Rated</h3><p>4.9 rating from thousands of satisfied patients and their families.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="doctors-section" id="doctors">
+    <div class="container">
+        <h2 class="section-title">Our Expert Doctors</h2>
+        <p class="section-subtitle">Find the right specialist for your healthcare needs.</p>
+        <div class="doctors-controls">
+            <div class="search-box">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="doctorSearch" placeholder="Search doctors by name...">
+            </div>
+            <select id="specializationFilter" class="filter-select">
+                <option value="">All Specializations</option>
+                <option value="Cardiologist">Cardiologist</option>
+                <option value="Dentist">Dentist</option>
+                <option value="Orthopedic">Orthopedic</option>
+                <option value="Neurologist">Neurologist</option>
+                <option value="Pediatrician">Pediatrician</option>
+            </select>
+        </div>
+        <div class="doctors-grid" id="doctorsGrid"></div>
+    </div>
+</section>
+
+<section class="appointment-section" id="appointment">
+    <div class="container">
+        <h2 class="section-title">Book an Appointment</h2>
+        <p class="section-subtitle">Fill in the details and we'll confirm your booking instantly.</p>
+        <div class="appointment-wrapper">
+            <div class="appointment-form-container">
+                <h2>Patient Details</h2>
+                <p>Please provide accurate information for a smooth appointment process.</p>
+                <form id="appointmentForm" novalidate>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientName">Patient Name <span class="required">*</span></label>
+                            <input type="text" id="patientName" placeholder="Enter full name">
+                            <div class="error-message" id="nameError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientAge">Age <span class="required">*</span></label>
+                            <input type="number" id="patientAge" min="1" max="120" placeholder="Enter age">
+                            <div class="error-message" id="ageError"></div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientGender">Gender <span class="required">*</span></label>
+                            <select id="patientGender">
+                                <option value="">-- Select Gender --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <div class="error-message" id="genderError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number <span class="required">*</span></label>
+                            <input type="tel" id="patientPhone" placeholder="Enter 10-digit phone number">
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientEmail">Email <span class="required">*</span></label>
+                        <input type="email" id="patientEmail" placeholder="Enter email address">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="doctorSelect">Select Doctor <span class="required">*</span></label>
+                            <select id="doctorSelect"><option value="">-- Select Doctor --</option></select>
+                            <div class="error-message" id="doctorError"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentDate">Appointment Date <span class="required">*</span></label>
+                            <input type="date" id="appointmentDate" required>
+                            <div class="error-message" id="dateError"></div>
+                            <!-- <label for="appointmentDate">Appointment Date</label>
+              <input type="date" id="appointmentDate" required>
+              <span class="error-message" id="dateError"></span> -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="timeSlot">Time Slot <span class="required">*</span></label>
+                        <select id="timeSlot"><option value="">-- Select Doctor First --</option></select>
+                        <div class="error-message" id="timeError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="symptoms">Symptoms <span class="required">*</span></label>
+                        <textarea id="symptoms" placeholder="Describe your symptoms in detail..."></textarea>
+                        <div class="error-message" id="symptomsError"></div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">📅 Book Appointment</button>
+                        <button type="button" class="btn btn-secondary" onclick="clearForm()">✕ Clear Form</button>
+                    </div>
+                </form>
+            </div>
+            <div class="appointment-summary">
+                <h3>Appointment Summary</h3>
+                <div id="summaryContent">
+                    <div class="summary-empty"><div class="icon">📋</div><p>Fill in the form details to see the appointment summary here.</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <div class="container">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-subtitle">We're here to help. Get in touch with our support team.</p>
+        <div class="contact-wrapper">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p>Have a question, feedback, or need assistance? We'd love to hear from you.</p>
+                <div class="contact-details">
+                    <div class="contact-item"><div class="icon">📍</div><div><h4>Our Address</h4><p>123 Health Street, Medical City,<br>Healthcare District, HC 400001</p></div></div>
+                    <div class="contact-item"><div class="icon">📞</div><div><h4>Phone Number</h4><p>+91 43545 34555<br>+91 55434 32454</p></div></div>
+                    <div class="contact-item"><div class="icon">✉️</div><div><h4>Email Address</h4><p>info@healthcareplus.com<br>support@healthcareplus.com</p></div></div>
+                    <div class="contact-item"><div class="icon">🕐</div><div><h4>Working Hours</h4><p>Monday - Saturday: 9:00 AM - 6:00 PM<br>Sunday: Closed</p></div></div>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send Us a Message</h3>
+                <form>
+                    <div class="form-group"><label for="contactName">Full Name</label><input type="text" id="contactName" placeholder="Enter your name"></div>
+                    <div class="form-group"><label for="contactEmail">Email Address</label><input type="email" id="contactEmail" placeholder="Enter your email"></div>
+                    <div class="form-group"><label for="contactSubject">Subject</label><input type="text" id="contactSubject" placeholder="Enter subject"></div>
+                    <div class="form-group"><label for="contactMessage">Message</label><textarea id="contactMessage" placeholder="Write your message here..."></textarea></div>
+                    <button type="submit" class="btn btn-primary">✉️ Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container">
+        <h2>Ready to Book Your Appointment?</h2>
+        <p>Take the first step towards better health. Connect with a specialist today.</p>
+        <a href="#appointment" class="btn btn-primary">Book Now</a>
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div>
+            <h3 style="display:flex;align-items:center;gap:10px"><span style="width:35px;height:35px;background:var(--primary);color:#fff;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:1rem">+</span>HealthCare+</h3>
+            <p>Your trusted partner in healthcare. We connect you with the best doctors and make healthcare accessible, convenient, and affordable for everyone.</p>
+        </div>
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a><a href="#about">About</a><a href="#doctors">Doctors</a><a href="#appointment">Appointment</a><a href="#contact">Contact</a>
+        </div>
+        <div class="footer-links">
+            <h3>Specialists</h3>
+            <a href="#doctors">Cardiologist</a><a href="#doctors">Dentist</a><a href="#doctors">Orthopedic</a><a href="#doctors">Neurologist</a><a href="#doctors">Pediatrician</a>
+        </div>
+        <div class="footer-links">
+            <h3>Contact Info</h3>
+            <a>📍 123 Health Street, Medical City</a><a>📞 +91 43545 34555</a><a>✉️ info@healthcareplus.com</a><a>🕐 Mon - Sat: 9:00 AM - 6:00 PM</a>
+        </div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 HealthCare+. All rights reserved.</p></div>
+</footer>
+
+<div class="notification-overlay" id="notificationOverlay">
+    <div class="notification-card">
+        <div class="notification-icon">✔</div>
+        <h3>Appointment Booked Successfully!</h3>
+        <p>Thank you, <span id="notifPatientName"></span>!</p>
+        <p class="sub-text">Your appointment with <strong id="notifDoctorName"></strong> on <span id="notifDate"></span> at <span id="notifTime"></span> has been confirmed.</p>
+        <button class="btn btn-primary" onclick="hideNotification()">OK</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
