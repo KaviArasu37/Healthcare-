@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # HealthCare+ (HealthcareProject-Kavi)
 
 A doctor appointment booking site with a plain HTML/CSS/JS frontend and an Express backend.
@@ -118,3 +119,6 @@ npm run seed
 | `EADDRINUSE` / `Port 5000 is already in use` | A server is already running — just open `http://localhost:5000`, or free the port with `Stop-Process -Id (Get-NetTCPConnection -LocalPort 5000 -State Listen).OwningProcess -Force`. |
 | `npm run seed` does nothing | It is only for MongoDB. Without `MONGODB_URI` there is nothing to seed. |
 | Page opened with `file://` | Open it through the server (`http://localhost:5000`) or Live Server instead. |
+=======
+# Healthcare-
+>>>>>>> origin/main
