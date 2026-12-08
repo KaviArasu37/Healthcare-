@@ -948,6 +948,12 @@ img {
   color: #34a853;
 }
 
+.notification-icon.notification-icon-error {
+  background: #fce8e6;
+  color: #d93025;
+  font-weight: 700;
+}
+
 .notification-card h3 {
   font-size: 1.4rem;
   margin-bottom: 8px;

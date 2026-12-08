@@ -1,5 +1,5 @@
-require('dotenv').config();
 const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -25,6 +25,22 @@ app.use('/api', (req, res) => res.status(404).json({ success: false, message: 'R
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
-  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+connectDB().finally(() => {
+  const server = app.listen(PORT, () =>
+    console.log(`Server running on http://localhost:${PORT}`)
+  );
+
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error('');
+      console.error(`Port ${PORT} is already in use.`);
+      console.error('Another copy of this server is probably already running.');
+      console.error(`Just open http://localhost:${PORT} in your browser, or stop the`);
+      console.error(`other process and start the server again. On Windows you can run:`);
+      console.error(`  Stop-Process -Id (Get-NetTCPConnection -LocalPort ${PORT} -State Listen).OwningProcess -Force`);
+      console.error('');
+      process.exit(1);
+    }
+    throw err;
+  });
 });

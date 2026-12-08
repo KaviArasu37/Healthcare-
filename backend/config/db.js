@@ -1,19 +1,25 @@
 const mongoose = require('mongoose');
 
+let mongoConnected = false;
+
 const connectDB = async () => {
   try {
     const uri = process.env.MONGODB_URI;
     if (!uri || uri.includes('<YOUR_')) {
-      throw new Error(
-        'MONGODB_URI is not set. Copy backend/.env.example to backend/.env and paste your MongoDB Atlas connection string.'
-      );
+      console.log('MONGODB_URI not configured. Running with in-memory store.');
+      return false;
     }
     const conn = await mongoose.connect(uri);
+    mongoConnected = true;
     console.log(`MongoDB connected: ${conn.connection.host}`);
+    return true;
   } catch (err) {
-    console.error(`DB connection error: ${err.message}`);
-    process.exit(1);
+    console.error(`DB connection error: ${err.message}. Running with in-memory store.`);
+    return false;
   }
 };
 
+const isMongoConnected = () => mongoConnected;
+
 module.exports = connectDB;
+module.exports.isMongoConnected = isMongoConnected;

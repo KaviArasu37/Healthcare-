@@ -247,10 +247,21 @@
 <div class="notification-overlay" id="notificationOverlay">
     <div class="notification-card">
         <div class="notification-icon">✔</div>
-        <h3>Appointment Booked Successfully!</h3>
-        <p>Thank you, <span id="notifPatientName"></span>!</p>
+        <h3>Appointment Submitted Successfully!</h3>
+        <p>Thank you, <span id="notifPatientName"></span>! Your application has been submitted.</p>
         <p class="sub-text">Your appointment with <strong id="notifDoctorName"></strong> on <span id="notifDate"></span> at <span id="notifTime"></span> has been confirmed.</p>
+        <p class="sub-text">Reference ID: <strong id="notifAppointmentId">—</strong></p>
         <button class="btn btn-primary" onclick="hideNotification()">OK</button>
+    </div>
+</div>
+
+<div class="notification-overlay" id="errorOverlay">
+    <div class="notification-card">
+        <div class="notification-icon notification-icon-error">!</div>
+        <h3>Booking Could Not Be Submitted</h3>
+        <p id="errorMessage">Something went wrong.</p>
+        <p class="sub-text" id="errorHint">Please make sure the backend server is running on http://localhost:5000, then submit the form again.</p>
+        <button class="btn btn-primary" onclick="hideError()">OK</button>
     </div>
 </div>
 
