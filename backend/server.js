@@ -17,7 +17,8 @@ app.use('/api/doctors', require('./routes/doctorRoutes'));
 app.use('/api/appointments', require('./routes/appointmentRoutes'));
 app.use('/api/contact', require('./routes/contactRoutes'));
 
-const frontendDir = path.join(__dirname, '..');
+// Serve the frontend (works both locally and on Render).
+const frontendDir = path.join(__dirname, '..', 'frontend');
 app.use(express.static(frontendDir));
 app.get('/', (req, res) => res.sendFile(path.join(frontendDir, 'index.html')));
 
